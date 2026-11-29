@@ -51,6 +51,6 @@ Do oceny jakości imputacji w kontekście modelu ANCOVA proponujemy dwuczłonow�
 - **Kontrola stabilności symulacji (dobór liczby imputacji $m$):** Na podstawie $\lambda$ obliczamy efektywność względną $(1 + \lambda/m)^{-1}$. Dla `m = 500` wynosi ona **0,9992–0,9997**, a błąd Monte Carlo oceny `β₁` to zaledwie $\sqrt{0,0119 / 500} \approx 0,0049$. Wykres stabilności względem liczby imputacji (Rys. 5.1) potwierdza, że powyżej `m = 200` zarówno ocena punktowa `β₁`, jak i jej błąd standardowy `SE(β₁)` pozostają praktycznie stałe.
 - **Wykrywanie błędnej specyfikacji rozrzutu (model wspólny vs osobny `by="trt"`):** Sama analiza średnich nie wykrywa problemu uśredniania wariancji reszt. W klasycznym modelu wspólnym odchylenie standardowe wartości imputowanych wynosi `2,41` w `trt = 1` oraz `2,40` w `trt = 2`, co prowadzi do odrzucenia zgodności rozkładów z danymi obserwowanymi w teście Kołmogorowa–Smirnowa (`p = 0,041` oraz `p = 0,045`). Dopiero dopuszczenie osobnych modeli w grupach (`by="trt"`) wiernie odtwarza rozrzut w obu ramionach badania (`SD = 1,91` wobec `1,88` w `trt = 1`, `p_KS = 0,945`; `SD = 2,85` wobec `2,80` w `trt = 2`, `p_KS = 0,467`; Rys. 5.2).
 
-![Stabilność oceny efektu leczenia względem liczby imputacji](wyniki_5/diag_stabilnosc_m.png)
+![Stabilność oceny efektu leczenia względem liczby imputacji](diag_stabilnosc_m.png)
 
-![Porównanie rozkładów wartości obserwowanych i imputowanych](wyniki_5/diag_rozklady_obs_vs_imp.png)
+![Porównanie rozkładów wartości obserwowanych i imputowanych](diag_rozklady_obs_vs_imp.png)
